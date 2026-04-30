@@ -23,7 +23,7 @@ export default function PostCard({ post, userId }: Props) {
         <span className="text-xs text-gray-400">@{author.username}</span>
         <span className="text-xs text-gray-300 ml-auto">{ts}</span>
       </div>
-      <p className="text-sm text-gray-800 whitespace-pre-wrap mb-3">{post.content}</p>
+      <div className="post-content mb-3" dangerouslySetInnerHTML={{ __html: post.content }} />
       <LikeButton postId={post.id} count={count} liked={liked} loggedIn={!!userId} />
     </div>
   )

@@ -1,3 +1,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Tiptap composer */
+.composer-editor {
+  min-height: 72px;
+  font-size: 0.875rem;
+  outline: none;
+  color: #111827;
+}
+.composer-editor p { margin: 0; }
+.composer-editor p + p { margin-top: 4px; }
+
+/* Rendered post content */
+.post-content { font-size: 0.875rem; color: #1f2937; }
+.post-content p { margin: 0; }
+.post-content p + p { margin-top: 4px; }

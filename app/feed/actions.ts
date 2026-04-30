@@ -11,8 +11,8 @@ export async function createPost(_prev: ActionState, formData: FormData): Promis
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
-  const content = (formData.get('content') as string).trim()
-  if (!content) return { error: 'Post cannot be empty.' }
+  const content = formData.get('content') as string
+  if (!content || !content.replace(/<[^>]*>/g, '').trim()) return { error: 'Post cannot be empty.' }
 
   const { error } = await supabase
     .from('posts')
