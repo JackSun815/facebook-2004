@@ -114,6 +114,7 @@ Fields:
 - Implement signup/login/logout
 - Redirect logged-in users to feed
 - Show auth state in nav
+- for signup, have user input user-name and password. They can choose to edit profile later and chat email. 
 
 ### Phase 3: Database
 - Add Supabase SQL schema

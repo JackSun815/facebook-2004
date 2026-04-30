@@ -1,8 +1,10 @@
-export default function LoginPage() {
-  return (
-    <div>
-      <h1 className="text-xl font-semibold mb-6">Sign in</h1>
-      <p className="text-gray-500 text-sm">Auth form coming in Phase 2.</p>
-    </div>
-  )
+import LoginForm from './LoginForm'
+
+type Props = {
+  searchParams: Promise<{ mode?: string }>
+}
+
+export default async function LoginPage({ searchParams }: Props) {
+  const { mode } = await searchParams
+  return <LoginForm mode={mode === 'signup' ? 'signup' : 'login'} />
 }
