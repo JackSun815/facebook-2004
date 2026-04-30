@@ -7,34 +7,46 @@ export default async function Navbar() {
   const { data: { user } } = await supabase.auth.getUser()
 
   return (
-    <nav className="border-b border-gray-200 bg-white">
-      <div className="mx-auto max-w-2xl px-4 py-3 flex items-center justify-between">
-        <Link href="/" className="text-lg font-bold text-blue-600">
+    <header className="bg-cadre-surface border-b border-cadre-border sticky top-0 z-20">
+      <div className="mx-auto max-w-2xl px-4 h-14 flex items-center justify-between">
+        <Link href="/" className="text-base font-bold tracking-tight text-cadre-text">
           Cadre
         </Link>
-        <div className="flex items-center gap-4 text-sm">
-          <Link href="/" className="text-gray-600 hover:text-gray-900">
+
+        <nav className="flex items-center gap-5 text-sm font-medium">
+          <Link href="/" className="text-cadre-muted hover:text-cadre-text transition-colors">
             Feed
           </Link>
           {user ? (
             <>
-              <Link href="/profile" className="text-gray-600 hover:text-gray-900">
+              <Link href="/profile" className="text-cadre-muted hover:text-cadre-text transition-colors">
                 Profile
               </Link>
-              <span className="text-gray-400">@{user.user_metadata?.username}</span>
+              <Link
+                href={`/users/${user.user_metadata?.username}`}
+                className="text-cadre-muted hover:text-cadre-text transition-colors"
+              >
+                @{user.user_metadata?.username}
+              </Link>
               <form action={signOut}>
-                <button type="submit" className="text-gray-600 hover:text-gray-900">
+                <button
+                  type="submit"
+                  className="bg-cadre-text text-white text-xs font-semibold px-4 py-1.5 rounded-full hover:opacity-80 transition-opacity"
+                >
                   Logout
                 </button>
               </form>
             </>
           ) : (
-            <Link href="/login" className="text-gray-600 hover:text-gray-900">
-              Login
+            <Link
+              href="/login"
+              className="bg-cadre-text text-white text-xs font-semibold px-4 py-1.5 rounded-full hover:opacity-80 transition-opacity"
+            >
+              Sign in
             </Link>
           )}
-        </div>
+        </nav>
       </div>
-    </nav>
+    </header>
   )
 }

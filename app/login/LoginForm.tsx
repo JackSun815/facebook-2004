@@ -11,55 +11,77 @@ export default function LoginForm({ mode }: Props) {
   const [state, formAction, pending] = useActionState(action, null)
 
   return (
-    <div className="max-w-sm mx-auto mt-16 bg-white rounded-lg border border-gray-200 p-8">
-      <h1 className="text-xl font-semibold mb-6">
-        {mode === 'signup' ? 'Create account' : 'Sign in'}
-      </h1>
-
-      <form action={formAction} className="flex flex-col gap-4">
-        {state?.error && (
-          <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2">
-            {state.error}
+    <div className="min-h-[70vh] flex flex-col items-center justify-center">
+      <div className="w-full max-w-sm">
+        {/* Heading */}
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold tracking-tight text-cadre-text">
+            {mode === 'signup' ? 'Create an account' : 'Welcome back'}
+          </h1>
+          <p className="mt-2 text-sm text-cadre-muted">
+            {mode === 'signup' ? 'Join Cadre today' : 'Sign in to your account'}
           </p>
-        )}
-        <input
-          name="username"
-          type="text"
-          placeholder="Username"
-          required
-          pattern="[a-zA-Z0-9_]+"
-          title="Letters, numbers, and underscores only"
-          autoComplete="username"
-          className="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          required
-          minLength={6}
-          className="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-        <button
-          type="submit"
-          disabled={pending}
-          className="bg-blue-600 text-white rounded px-4 py-2 text-sm font-medium hover:bg-blue-700 disabled:opacity-50"
-        >
-          {pending ? 'Loading…' : mode === 'signup' ? 'Sign up' : 'Sign in'}
-        </button>
-      </form>
+        </div>
 
-      <p className="mt-4 text-sm text-gray-500 text-center">
-        {mode === 'signup' ? (
-          <>Already have an account?{' '}
-            <Link href="/login" className="text-blue-600 hover:underline">Sign in</Link>
-          </>
-        ) : (
-          <>New here?{' '}
-            <Link href="/login?mode=signup" className="text-blue-600 hover:underline">Create account</Link>
-          </>
-        )}
-      </p>
+        {/* Card */}
+        <div className="bg-cadre-surface rounded-2xl border border-cadre-border p-8">
+          <form action={formAction} className="flex flex-col gap-4">
+            {state?.error && (
+              <p className="text-sm text-cadre-accent bg-red-50 border border-red-100 rounded-xl px-4 py-2.5">
+                {state.error}
+              </p>
+            )}
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-cadre-muted uppercase tracking-wide">
+                Username
+              </label>
+              <input
+                name="username"
+                type="text"
+                placeholder="yourname"
+                required
+                pattern="[a-zA-Z0-9_]+"
+                title="Letters, numbers, and underscores only"
+                autoComplete="username"
+                className="border border-cadre-border rounded-xl px-4 py-2.5 text-sm text-cadre-text bg-cadre-bg placeholder:text-cadre-muted focus:outline-none focus:border-cadre-text transition-colors"
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-cadre-muted uppercase tracking-wide">
+                Password
+              </label>
+              <input
+                name="password"
+                type="password"
+                placeholder="••••••••"
+                required
+                minLength={6}
+                className="border border-cadre-border rounded-xl px-4 py-2.5 text-sm text-cadre-text bg-cadre-bg placeholder:text-cadre-muted focus:outline-none focus:border-cadre-text transition-colors"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={pending}
+              className="mt-2 bg-cadre-text text-white font-semibold py-2.5 rounded-full hover:opacity-80 disabled:opacity-40 transition-opacity text-sm"
+            >
+              {pending ? 'Loading…' : mode === 'signup' ? 'Create account' : 'Sign in'}
+            </button>
+          </form>
+        </div>
+
+        {/* Toggle */}
+        <p className="mt-5 text-center text-sm text-cadre-muted">
+          {mode === 'signup' ? (
+            <>Already have an account?{' '}
+              <Link href="/login" className="font-semibold text-cadre-text hover:underline">Sign in</Link>
+            </>
+          ) : (
+            <>New here?{' '}
+              <Link href="/login?mode=signup" className="font-semibold text-cadre-text hover:underline">Create account</Link>
+            </>
+          )}
+        </p>
+      </div>
     </div>
   )
 }

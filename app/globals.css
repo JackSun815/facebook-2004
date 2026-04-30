@@ -4,15 +4,26 @@
 
 /* Tiptap composer */
 .composer-editor {
-  min-height: 72px;
-  font-size: 0.875rem;
+  min-height: 68px;
+  font-size: 0.9375rem;
   outline: none;
-  color: #111827;
+  color: #111111;
 }
 .composer-editor p { margin: 0; }
 .composer-editor p + p { margin-top: 4px; }
+.composer-editor.ProseMirror-focused { outline: none; }
+
+/* Placeholder */
+.composer-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #aaa;
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
 
 /* Rendered post content */
-.post-content { font-size: 0.875rem; color: #1f2937; }
+.post-content { font-size: 0.9375rem; line-height: 1.6; color: #222222; }
 .post-content p { margin: 0; }
-.post-content p + p { margin-top: 4px; }
+.post-content p + p { margin-top: 6px; }
+.post-content strong { font-weight: 600; }

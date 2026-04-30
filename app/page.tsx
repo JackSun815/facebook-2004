@@ -9,13 +9,13 @@ export default async function FeedPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   const posts = await fetchPostsWithLikes(supabase)
+  const username = user?.user_metadata?.username as string | undefined
 
   return (
     <div>
-      <h1 className="text-xl font-semibold mb-6">Feed</h1>
-      {user && <PostComposer />}
+      {user && username && <PostComposer username={username} />}
       {!posts.length ? (
-        <p className="text-sm text-gray-400">No posts yet. Be the first!</p>
+        <p className="text-sm text-cadre-muted text-center py-12">No posts yet. Be the first!</p>
       ) : (
         <div className="flex flex-col gap-3">
           {posts.map((post) => (

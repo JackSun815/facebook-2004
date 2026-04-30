@@ -22,11 +22,14 @@ export default function LikeButton({ postId, count, liked, loggedIn }: Props) {
     <button
       onClick={handleClick}
       disabled={!loggedIn || pending}
-      className={`flex items-center gap-1 text-sm transition-colors ${
-        liked ? 'text-blue-600' : 'text-gray-400 hover:text-blue-500'
-      } disabled:cursor-default`}
+      className={`flex items-center gap-1.5 text-sm font-medium transition-colors disabled:cursor-default ${
+        liked
+          ? 'text-cadre-accent'
+          : 'text-cadre-muted hover:text-cadre-accent'
+      }`}
     >
-      👍 {count}
+      <span>👍</span>
+      <span>{count > 0 ? count : ''}</span>
     </button>
   )
 }
