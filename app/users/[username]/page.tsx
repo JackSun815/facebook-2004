@@ -1,5 +1,8 @@
+export const dynamic = 'force-dynamic'
+
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
+import { fetchPostsWithLikes } from '@/lib/queries'
 import PostCard from '@/components/PostCard'
 
 type Props = {
@@ -10,19 +13,14 @@ export default async function UserProfilePage({ params }: Props) {
   const { username } = await params
   const supabase = await createClient()
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('username', username)
-    .single()
+  const [{ data: profile }, { data: { user } }] = await Promise.all([
+    supabase.from('profiles').select('*').eq('username', username).single(),
+    supabase.auth.getUser(),
+  ])
 
   if (!profile) notFound()
 
-  const { data: posts } = await supabase
-    .from('posts')
-    .select('*, profiles(username, display_name)')
-    .eq('user_id', profile.id)
-    .order('created_at', { ascending: false })
+  const posts = await fetchPostsWithLikes(supabase, { user_id: profile.id })
 
   return (
     <div>
@@ -36,12 +34,12 @@ export default async function UserProfilePage({ params }: Props) {
         )}
       </div>
 
-      {!posts?.length ? (
+      {!posts.length ? (
         <p className="text-sm text-gray-400">No posts yet.</p>
       ) : (
         <div className="flex flex-col gap-3">
           {posts.map((post) => (
-            <PostCard key={post.id} post={post as any} />
+            <PostCard key={post.id} post={post} userId={user?.id} />
           ))}
         </div>
       )}

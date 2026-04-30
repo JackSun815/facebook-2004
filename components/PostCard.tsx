@@ -1,28 +1,30 @@
 import Link from 'next/link'
-import type { Post, Profile } from '@/lib/types'
+import type { PostWithMeta } from '@/lib/types'
+import LikeButton from './LikeButton'
 
 type Props = {
-  post: Post & { profiles: Pick<Profile, 'username' | 'display_name'> }
+  post: PostWithMeta
+  userId?: string
 }
 
-export default function PostCard({ post }: Props) {
+export default function PostCard({ post, userId }: Props) {
   const { profiles: author } = post
   const name = author.display_name ?? `@${author.username}`
   const ts = new Date(post.created_at).toLocaleString()
+  const count = post.likes.length
+  const liked = !!userId && post.likes.some((l) => l.user_id === userId)
 
   return (
     <div className="bg-white border border-gray-200 rounded-lg p-4">
       <div className="flex items-baseline gap-2 mb-2">
-        <Link
-          href={`/users/${author.username}`}
-          className="text-sm font-semibold hover:underline"
-        >
+        <Link href={`/users/${author.username}`} className="text-sm font-semibold hover:underline">
           {name}
         </Link>
         <span className="text-xs text-gray-400">@{author.username}</span>
         <span className="text-xs text-gray-300 ml-auto">{ts}</span>
       </div>
-      <p className="text-sm text-gray-800 whitespace-pre-wrap">{post.content}</p>
+      <p className="text-sm text-gray-800 whitespace-pre-wrap mb-3">{post.content}</p>
+      <LikeButton postId={post.id} count={count} liked={liked} loggedIn={!!userId} />
     </div>
   )
 }

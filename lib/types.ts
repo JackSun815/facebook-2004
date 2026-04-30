@@ -13,3 +13,8 @@ export type Post = {
   content: string
   created_at: string
 }
+
+export type PostWithMeta = Post & {
+  profiles: Pick<Profile, 'username' | 'display_name'>
+  likes: { user_id: string }[]
+}

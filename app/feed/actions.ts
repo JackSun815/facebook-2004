@@ -20,7 +20,27 @@ export async function createPost(_prev: ActionState, formData: FormData): Promis
 
   if (error) return { error: error.message }
 
-  revalidatePath('/')
-  revalidatePath(`/users/${user.user_metadata?.username}`)
+  revalidatePath('/', 'layout')
   return null
+}
+
+export async function toggleLike(postId: string): Promise<void> {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return
+
+  const { data: existing } = await supabase
+    .from('likes')
+    .select('post_id')
+    .eq('user_id', user.id)
+    .eq('post_id', postId)
+    .single()
+
+  if (existing) {
+    await supabase.from('likes').delete().eq('user_id', user.id).eq('post_id', postId)
+  } else {
+    await supabase.from('likes').insert({ user_id: user.id, post_id: postId })
+  }
+
+  revalidatePath('/', 'layout')
 }
